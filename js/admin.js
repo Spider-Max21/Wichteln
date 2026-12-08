@@ -1,5 +1,5 @@
 import { initScene } from "./scene.js";
-import { loadDraw, publicUrl, githubNewFileUrl, githubUploadUrl } from "./config.js";
+import { CONFIG, loadDraw, publicUrl, githubNewFileUrl, githubUploadUrl } from "./config.js";
 import { createDraw, validateParticipants, normalizeCode } from "./core.js";
 
 initScene();
@@ -132,7 +132,7 @@ function personalMessage(name, code) {
   const url = publicUrl();
   const direct = `${url}#n=${encodeURIComponent(name)}&c=${normalizeCode(code)}`;
   return (
-    `🎄 Hallo ${name}! Die Wichtel-Auslosung ist fertig.\n\n` +
+    `🎄 Hallo ${name}! Die Wichtel-Auslosung für die ${CONFIG.event} ist fertig.\n\n` +
     `Hier erfährst du, wen du beschenkst:\n${direct}\n\n` +
     `Oder ${url} öffnen und eingeben:\nName: ${name}\nGeheimcode: ${code}\n\n` +
     `Bitte nicht weitergeben 🤫🎁`
@@ -181,7 +181,7 @@ function showDone(d) {
     $("no-codes").classList.add("hidden");
     renderCodes();
     const group =
-      `🎄 Unser Wichteln ist ausgelost!\n\nHier erfährst du, wen du beschenkst: ${url}\n` +
+      `🎄 Das Wichteln für die ${CONFIG.event} ist ausgelost!\n\nHier erfährst du, wen du beschenkst: ${url}\n` +
       `Deinen persönlichen Geheimcode bekommst du gleich von mir per Einzelnachricht. 🎁`;
     $("group-msg").href = "https://wa.me/?text=" + encodeURIComponent(group);
   } else {

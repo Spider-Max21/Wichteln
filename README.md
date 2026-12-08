@@ -1,4 +1,4 @@
-# 🎁 Wichteln
+# 🎁 Wichteln – Preise Christmas Party
 
 Minimalistische, weihnachtliche Wichtel-Web-App – statisch, kostenlos auf GitHub Pages, ohne Benutzerkonten und ohne Server.
 

@@ -44,6 +44,54 @@ const TREE_SVG = (h) => `
   <path d="M50 6 L 64 32 L 50 28 L 38 32 Z M14 70 L 34 70 L 30 76 Z M6 112 L 30 112 L 26 118 Z M2 140 L 98 140 L 92 136 L 8 136 Z" fill="#eef4f7" opacity=".9"/>
 </svg>`;
 
+
+const CAT_SVG = `
+<svg viewBox="0 0 100 124" xmlns="${NS}" aria-hidden="true">
+  <ellipse cx="52" cy="119" rx="36" ry="5" fill="#0b1a33" opacity=".3"/>
+  <path class="tail" d="M70 108 C 96 108, 100 80, 84 70" stroke="#d98234" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="90" rx="27" ry="29" fill="#e8913f"/>
+  <ellipse cx="50" cy="97" rx="14" ry="18" fill="#f6d9b4"/>
+  <ellipse cx="38" cy="116" rx="9" ry="5" fill="#f6d9b4"/>
+  <ellipse cx="62" cy="116" rx="9" ry="5" fill="#f6d9b4"/>
+  <path d="M31 40 L 27 14 L 47 31 Z M69 40 L 73 14 L 53 31 Z" fill="#e8913f"/>
+  <path d="M33 34 L 31 20 L 42 30 Z M67 34 L 69 20 L 58 30 Z" fill="#f3a6a0"/>
+  <circle cx="50" cy="50" r="23" fill="#e8913f"/>
+  <path d="M44 30 L 46 38 M50 28 L 50 37 M56 30 L 54 38" stroke="#c46f25" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39 50 q 4 -4.5 8 0 M53 50 q 4 -4.5 8 0" stroke="#3a2416" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <circle cx="38" cy="58" r="4" fill="#f3a6a0" opacity=".7"/><circle cx="62" cy="58" r="4" fill="#f3a6a0" opacity=".7"/>
+  <path d="M47 56 L 53 56 L 50 59.5 Z" fill="#d4646a"/>
+  <path d="M50 60 q -3 4 -6 2 M50 60 q 3 4 6 2" stroke="#3a2416" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M30 57 L 18 55 M30 61 L 19 63 M70 57 L 82 55 M70 61 L 81 63" stroke="#fff6e6" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+  <path d="M28 68 Q 50 78 72 68 L 72 76 Q 50 86 28 76 Z" fill="#c8323c"/>
+  <path d="M60 76 L 66 98 L 57 98 L 54 78 Z" fill="#b3262f"/>
+  <path d="M58 95 L 66 95 M58 91 L 65 91" stroke="#f4f1ea" stroke-width="2"/>
+</svg>`;
+
+const BUNNY_SVG = `
+<svg viewBox="0 0 100 134" xmlns="${NS}" aria-hidden="true">
+  <ellipse cx="50" cy="129" rx="34" ry="5" fill="#0b1a33" opacity=".3"/>
+  <g class="ears">
+    <ellipse cx="38" cy="32" rx="9" ry="27" fill="#f3f0ea" transform="rotate(-12 38 32)"/>
+    <ellipse cx="38" cy="34" rx="4.5" ry="19" fill="#f2b8be" transform="rotate(-12 38 34)"/>
+    <ellipse cx="63" cy="30" rx="9" ry="27" fill="#f3f0ea" transform="rotate(14 63 30)"/>
+    <ellipse cx="63" cy="32" rx="4.5" ry="19" fill="#f2b8be" transform="rotate(14 63 32)"/>
+  </g>
+  <circle cx="78" cy="112" r="8" fill="#ffffff"/>
+  <ellipse cx="50" cy="104" rx="27" ry="25" fill="#e9e5dd"/>
+  <ellipse cx="50" cy="108" rx="15" ry="17" fill="#f7f5f0"/>
+  <ellipse cx="38" cy="126" rx="10" ry="5" fill="#f7f5f0"/>
+  <ellipse cx="62" cy="126" rx="10" ry="5" fill="#f7f5f0"/>
+  <circle cx="50" cy="66" r="22" fill="#f3f0ea"/>
+  <circle cx="42" cy="63" r="3" fill="#2a2230"/><circle cx="58" cy="63" r="3" fill="#2a2230"/>
+  <circle cx="43" cy="62" r="1" fill="#fff"/><circle cx="59" cy="62" r="1" fill="#fff"/>
+  <circle cx="36" cy="71" r="4.5" fill="#f2b8be" opacity=".75"/><circle cx="64" cy="71" r="4.5" fill="#f2b8be" opacity=".75"/>
+  <ellipse cx="50" cy="70" rx="3.2" ry="2.4" fill="#e58a94"/>
+  <path d="M50 72 L 50 75 M50 75 q -3 3 -5 1 M50 75 q 3 3 5 1" stroke="#7a5a60" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M30 84 Q 50 93 70 84 L 70 91 Q 50 100 30 91 Z" fill="#2f8a55"/>
+  <path d="M36 90 L 32 108 L 40 108 L 43 92 Z" fill="#256f44"/>
+  <circle cx="50" cy="89" r="3.2" fill="#f3c76a"/>
+</svg>`;
+
 function buildLights(container) {
   const w = window.innerWidth;
   const h = 96;
@@ -174,6 +222,8 @@ export function initScene() {
       </svg>
     </div>
     <div class="trees">${TREE_SVG(110)}${TREE_SVG(76)}</div>
+    <div class="cat">${CAT_SVG}</div>
+    <div class="bunny">${BUNNY_SVG}</div>
     <div class="wichtel">${WICHTEL_SVG}</div>
     <canvas class="snow"></canvas>`;
   document.body.prepend(scene);

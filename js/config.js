@@ -1,6 +1,7 @@
 // Zentrale Einstellungen
 export const CONFIG = {
   title: "Wichteln 2026",
+  event: "Preise Christmas Party",
   // GitHub-Repository, in dem die Auslosung (data.json) gespeichert wird
   owner: "Spider-Max21",
   repo: "Wichteln",
