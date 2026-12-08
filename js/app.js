@@ -1,6 +1,6 @@
-import { initScene } from "./scene.js";
-import { loadDraw } from "./config.js";
-import { lookup, normalizeCode, formatCode } from "./core.js";
+import { initScene } from "./scene.js?v=3";
+import { loadDraw } from "./config.js?v=3";
+import { lookup, normalizeCode, formatCode } from "./core.js?v=3";
 
 initScene();
 

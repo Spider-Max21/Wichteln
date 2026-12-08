@@ -1,6 +1,6 @@
-import { initScene } from "./scene.js";
-import { CONFIG, loadDraw, publicUrl, githubNewFileUrl, githubUploadUrl } from "./config.js";
-import { createDraw, validateParticipants, normalizeCode } from "./core.js";
+import { initScene } from "./scene.js?v=3";
+import { CONFIG, loadDraw, publicUrl, githubNewFileUrl, githubUploadUrl } from "./config.js?v=3";
+import { createDraw, validateParticipants, normalizeCode } from "./core.js?v=3";
 
 initScene();
 
