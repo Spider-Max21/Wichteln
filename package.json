@@ -1,0 +1,9 @@
+{
+  "name": "wichteln",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "test:e2e": "python3 tests/e2e.py"
+  }
+}

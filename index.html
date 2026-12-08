@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1630">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wichteln 2026 🎁</title>
+  <meta name="description" content="Finde heraus, wen du dieses Jahr beschenkst.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wichteln 2026 🎁">
+  <meta property="og:description" content="Finde heraus, wen du dieses Jahr beschenkst – mit deinem Namen und deinem Geheimcode.">
+  <meta property="og:image" content="https://spider-max21.github.io/Wichteln/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Wichteln 2026</h1>
+    <p class="subtitle">Finde heraus, wen du dieses Jahr beschenkst.</p>
+
+    <section class="card" id="loading">
+      <p class="center muted">Einen Moment …</p>
+    </section>
+
+    <section class="card hidden" id="not-ready">
+      <h2>Noch etwas Geduld 🎄</h2>
+      <p class="muted">Die Auslosung hat noch nicht stattgefunden. Sobald es so weit ist, bekommst du deinen persönlichen Geheimcode.</p>
+    </section>
+
+    <section class="card hidden" id="login">
+      <div class="msg error hidden" id="login-error" role="alert"></div>
+      <form id="login-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="name">Dein Name</label>
+          <input type="text" id="name" name="name" placeholder="z. B. Anna" autocomplete="given-name" autocapitalize="words" required>
+        </div>
+        <div class="field">
+          <label for="code">Dein Geheimcode</label>
+          <input type="text" id="code" name="code" class="code-input" placeholder="XXXX-XXXX" maxlength="12"
+                 autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" required>
+        </div>
+        <label class="check"><input type="checkbox" id="remember" checked> Auf diesem Gerät merken</label>
+        <button class="btn" type="submit" id="login-btn">🎁 Wichtelpartner enthüllen</button>
+      </form>
+    </section>
+
+    <section class="card hidden" id="result">
+      <div class="reveal">
+        <div class="gift">🎁</div>
+        <p class="lead">Hallo <span id="giver"></span>, du beschenkst</p>
+        <p class="partner" id="partner"></p>
+        <p class="muted small">Psst … bleibt unter uns! 🤫</p>
+      </div>
+      <button class="btn secondary" id="logout" type="button">Abmelden</button>
+    </section>
+
+    <section class="card hidden" id="failure">
+      <h2>Ups 😕</h2>
+      <p class="muted" id="failure-text"></p>
+      <button class="btn secondary" type="button" onclick="location.reload()">Erneut versuchen</button>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

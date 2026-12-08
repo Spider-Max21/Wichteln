@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1630">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wichtel-Verwaltung</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Verwaltung</h1>
+    <p class="subtitle">Teilnehmer eintragen, auslosen, Codes verschicken.</p>
+
+    <section class="card" id="loading"><p class="center muted">Einen Moment …</p></section>
+
+    <!-- Schritt 1: Teilnehmer -->
+    <section class="card hidden" id="setup">
+      <h2>Teilnehmer <span class="count" id="count">0</span></h2>
+      <div class="msg error hidden" id="setup-error" role="alert"></div>
+      <div class="field">
+        <label for="names">Ein Name pro Zeile</label>
+        <textarea id="names" placeholder="Anna&#10;Ben&#10;Clara&#10;David" autocapitalize="words" spellcheck="false"></textarea>
+      </div>
+      <p class="muted small">Tipp: Eindeutige Namen verwenden (z. B. „Lisa M.“ und „Lisa K.“). Jeder meldet sich später mit genau diesem Namen an – Groß-/Kleinschreibung egal.</p>
+      <button class="btn" id="draw-btn" type="button">🎲 Auslosen</button>
+      <div class="hidden" id="confirm">
+        <div class="msg info" style="margin-top:14px">Die Auslosung ist endgültig, sobald sie gespeichert ist. Sind alle Namen richtig?</div>
+        <div class="btn-row">
+          <button class="btn secondary" id="confirm-no" type="button">Zurück</button>
+          <button class="btn green" id="confirm-yes" type="button">Ja, auslosen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schritt 2: speichern -->
+    <section class="card hidden" id="pending">
+      <h2>Fast fertig: Auslosung speichern</h2>
+      <div class="msg ok">Ausgelost für <b id="pending-count"></b> Teilnehmer. Niemand – auch du nicht – sieht hier, wer wen zieht.</div>
+      <ol class="steps">
+        <li>Auf <b>„Auf GitHub speichern“</b> tippen und bei GitHub anmelden (falls nötig).</li>
+        <li>Unten bzw. oben rechts auf <b>„Commit changes“</b> tippen und bestätigen.</li>
+        <li>Zurück zu dieser Seite – nach ca. 1 Minute erscheinen hier die Geheimcodes.</li>
+      </ol>
+      <a class="btn green" id="gh-link" target="_blank" rel="noopener">💾 Auf GitHub speichern</a>
+      <button class="btn secondary" id="check-btn" type="button">Speicherung prüfen</button>
+      <p class="muted small center" id="check-status"></p>
+      <details>
+        <summary>Klappt der Link nicht?</summary>
+        <p class="muted small">Datei herunterladen und bei GitHub über „Add file → Upload files“ hochladen (Dateiname muss <code>data.json</code> bleiben).</p>
+        <div class="btn-row">
+          <button class="btn secondary small" id="download-btn" type="button">⬇️ data.json</button>
+          <a class="btn secondary small" id="upload-link" target="_blank" rel="noopener">GitHub-Upload öffnen</a>
+        </div>
+      </details>
+      <details>
+        <summary>Namen falsch? Auslosung verwerfen</summary>
+        <p class="muted small">Solange nicht gespeichert, kannst du neu beginnen. Bereits auf GitHub gespeichert? Dann nicht verwerfen!</p>
+        <button class="btn secondary small" id="discard-btn" type="button">Verwerfen</button>
+      </details>
+    </section>
+
+    <!-- Schritt 3: abgeschlossen -->
+    <section class="card hidden" id="done">
+      <h2>Auslosung abgeschlossen ✅</h2>
+      <p class="muted" id="done-info"></p>
+      <div id="codes-box" class="hidden">
+        <p class="small muted">Schick jedem seine <b>eigene</b> Nachricht. Ein Häkchen zeigt, wem du schon geschrieben hast.</p>
+        <ul class="code-list" id="code-list"></ul>
+        <div class="btn-row">
+          <button class="btn secondary small" id="copy-all" type="button">📋 Alle Codes kopieren</button>
+          <a class="btn secondary small" id="group-msg" target="_blank" rel="noopener">💬 Gruppen-Nachricht</a>
+        </div>
+        <p class="muted small" style="margin-top:12px">Die Codes sind nur auf diesem Gerät gespeichert. Tipp: „Alle Codes kopieren“ und an dich selbst schicken – als Sicherung.</p>
+      </div>
+      <div id="no-codes" class="hidden msg info">Die Geheimcodes sind nur auf dem Gerät sichtbar, auf dem ausgelost wurde.</div>
+      <p class="small muted">Teilnehmer-Link: <a id="public-link" style="color:var(--gold)"></a></p>
+    </section>
+
+    <section class="card hidden" id="failure">
+      <h2>Ups 😕</h2>
+      <p class="muted" id="failure-text"></p>
+      <button class="btn secondary" type="button" onclick="location.reload()">Erneut versuchen</button>
+    </section>
+    <footer><a href="./">Zur Teilnehmer-Seite</a></footer>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
